@@ -10667,7 +10667,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       </div>
       <div class="panel2 p-3 mb-4 text-xs text-gray-500 flex gap-2 items-start">
         <span class="text-base leading-none">ℹ️</span>
-        <span data-i18n="simNote">This is a simulation — not live GPS. Demo rickshaws move on a drawn map; leaving their zone locks the engine.</span>
+        <span data-i18n="simNote">This is a simulation — not live GPS. Leaving the assigned zone locks the engine and adds a ৳1,000 fine; more than 5 fines means a lifetime ban.</span>
       </div>
       <div class="grid lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 panel p-3">
@@ -10675,6 +10675,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
           <div class="flex gap-4 mt-2 text-xs text-gray-500 px-2 flex-wrap">
             <span><span class="inline-block w-3 h-3 rounded-full bg-emerald-500 mr-1"></span><span data-i18n="active">Active</span></span>
             <span><span class="inline-block w-3 h-3 rounded-full bg-red-500 mr-1"></span><span data-i18n="locked">Locked (out of zone)</span></span>
+            <span><span class="inline-block w-3 h-3 rounded-full bg-slate-400 mr-1"></span><span data-i18n="lifetimeBan">Lifetime ban</span></span>
           </div>
           <details class="mt-2 px-2 pb-1">
             <summary class="text-xs font-bold text-gray-400 uppercase tracking-wide" data-i18n="advanced">Advanced / presenter tools</summary>
@@ -10901,7 +10902,7 @@ const I18N = {
     scanBtn:'Scan Paper Form (OCR)', step2:'Step 2 — Verify extracted data',
     agentSub:'A field agent or Union Digital Center operator registers on the owner\'s behalf.',
     mirpurZone:'Mirpur Zone', mapSub:'Each rickshaw has a GPS tracker + IoT relay. Leaving the assigned zone locks the engine automatically.',
-    startSim:'Start Simulation', stopSim:'Stop Simulation', unlockAll:'Unlock All', active:'Active', locked:'Locked (out of zone)',
+    startSim:'Start Simulation', stopSim:'Stop Simulation', unlockAll:'Unlock All', active:'Active', locked:'Locked (out of zone)', lifetimeBan:'Lifetime ban',
     fleetStatus:'Fleet Status', recordsSub:'Scan a rickshaw QR to open its data page, or record a fine — every case stores time, GPS location and payment status.',
     issueFine:'Record a Fine', scanOrSelect:'Rickshaw (scan QR or select)', scan:'Scan',
     scanHint:'Scanning opens the rickshaw\'s verification page with full data.', issueFineBtn:'Record Fine',
@@ -10963,7 +10964,7 @@ const I18N = {
     scanStarting:'Starting camera…', scanTitle:'Scan a rickshaw QR', scanUpload:'Upload QR photo', scanDemo:'Demo QR',
     scanInvalid:'This QR does not contain a rickshaw ID.', scanNoCam:'Camera not available — upload a QR photo instead.',
     close:'Close',
-    simNote:'This is a simulation — not live GPS. Demo rickshaws move on a drawn map; leaving their zone locks the engine.',
+    simNote:'This is a simulation — not live GPS. Leaving the assigned zone locks the engine and adds a ৳1,000 fine; more than 5 fines means a lifetime ban.',
     simLog:'Event log', advanced:'Advanced / presenter tools', realGps:'Use my real GPS',
     gpsOn:'GPS: {lat}, {lng}', gpsIn:'You are inside {zone} — a vehicle here stays unlocked.',
     gpsOut:'You are outside every demo zone — the engine would lock.', gpsFail:'Could not read your location.',
@@ -10998,7 +10999,7 @@ const I18N = {
     scanBtn:'কাগজের ফর্ম স্ক্যান করুন (OCR)', step2:'ধাপ ২ — তথ্য যাচাই করুন',
     agentSub:'ফিল্ড এজেন্ট বা ইউনিয়ন ডিজিটাল সেন্টার মালিকের পক্ষে নিবন্ধন করে।',
     mirpurZone:'মিরপুর জোন', mapSub:'প্রতিটি রিকশায় GPS ট্র্যাকার ও IoT রিলে আছে। নির্ধারিত জোনের বাইরে গেলে ইঞ্জিন লক হয়ে যায়।',
-    startSim:'সিমুলেশন চালান', stopSim:'সিমুলেশন থামান', unlockAll:'সব আনলক করুন', active:'সক্রিয়', locked:'লক (জোনের বাইরে)',
+    startSim:'সিমুলেশন চালান', stopSim:'সিমুলেশন থামান', unlockAll:'সব আনলক করুন', active:'সক্রিয়', locked:'লক (জোনের বাইরে)', lifetimeBan:'আজীবন নিষিদ্ধ',
     fleetStatus:'ফ্লিটের অবস্থা', recordsSub:'রিকশার QR স্ক্যান করলে সম্পূর্ণ তথ্যের পেজ খুলবে, অথবা জরিমানা রেকর্ড করুন — প্রতিটি কেসে সময়, GPS লোকেশন ও পরিশোধের অবস্থা থাকে।',
     issueFine:'জরিমানা রেকর্ড করুন', scanOrSelect:'রিকশা (QR স্ক্যান বা নির্বাচন)', scan:'স্ক্যান',
     scanHint:'স্ক্যান করলে রিকশার সম্পূর্ণ তথ্যের পেজ খুলবে।', issueFineBtn:'জরিমানা রেকর্ড করুন',
@@ -11060,7 +11061,7 @@ const I18N = {
     scanStarting:'ক্যামেরা চালু হচ্ছে…', scanTitle:'রিকশার QR স্ক্যান করুন', scanUpload:'QR ছবি আপলোড', scanDemo:'ডেমো QR',
     scanInvalid:'এই QR-এ রিকশার আইডি নেই।', scanNoCam:'ক্যামেরা নেই — QR ছবি আপলোড করুন।',
     close:'বন্ধ করুন',
-    simNote:'এটি একটি সিমুলেশন — বাস্তব জিপিএস নয়। ডেমো রিকশাগুলো আঁকা মানচিত্রে চলছে; জোনের বাইরে গেলে ইঞ্জিন লক হয়।',
+    simNote:'এটি একটি সিমুলেশন — বাস্তব জিপিএস নয়। নির্ধারিত জোনের বাইরে গেলে ইঞ্জিন লক হয় ও ৳১,০০০ জরিমানা হয়; ৫টির বেশি জরিমানা হলে আজীবন নিষিদ্ধ।',
     simLog:'ইভেন্ট লগ', advanced:'অ্যাডভান্সড / প্রেজেন্টার টুল', realGps:'আমার আসল জিপিএস ব্যবহার',
     gpsOn:'জিপিএস: {lat}, {lng}', gpsIn:'আপনি {zone} জোনের ভেতরে — এখানে যান আনলক থাকবে।',
     gpsOut:'আপনি কোনো ডেমো জোনের বাইরে — ইঞ্জিন লক হবে।', gpsFail:'আপনার লোকেশন পাওয়া যায়নি।',
@@ -11154,6 +11155,8 @@ function filterThanaByCorp(suffix){
 const STREETS = ['Road-12','Station Road','Mirpur Road','Elephant Road','Shahbagh Ave','Ring Road'];
 const DAY = 864e5;
 const now = Date.now();
+const BAN_AFTER_FINES = 5;   // more than 5 fines = lifetime ban (seed RK-0005 sits exactly on 5)
+const fineCount = reg => state.fines.filter(f => f.reg === reg).length;
 
 let state;
 function seed() {
@@ -11173,12 +11176,16 @@ function seed() {
       { id:4, reg:'DHA-RK-0004', violation:'Obstructing traffic', amount:800,  location:'Motijheel Ave', time: now-3*DAY, paid:false },
       { id:5, reg:'DHA-RK-0001', violation:'Overcharging passengers', amount:500,  location:'Mirpur-10', time: now-2*DAY, paid:false },
       { id:6, reg:'DHA-RK-0006', violation:'No registration / no QR plate', amount:1500, location:'Lalbagh Fort', time: now-8*DAY, paid:false },
+      { id:7, reg:'DHA-RK-0005', violation:'Operating outside assigned zone', amount:1000, location:'Mohakhali', time: now-40*DAY, paid:true },
+      { id:8, reg:'DHA-RK-0005', violation:'Operating outside assigned zone', amount:1000, location:'Karwan Bazar', time: now-31*DAY, paid:true },
+      { id:9, reg:'DHA-RK-0005', violation:'Overcharging passengers', amount:500, location:'Banani', time: now-22*DAY, paid:true },
+      { id:10, reg:'DHA-RK-0005', violation:'Operating outside assigned zone', amount:1000, location:'Farmgate', time: now-15*DAY, paid:true },
     ],
     notifications: [
       { time: now-3*DAY, type:'info', text:'DHA-RK-0004 fined ৳800 (Obstructing traffic) — unpaid.' },
       { time: now-2*DAY, type:'info', text:'DHA-RK-0001 fined ৳500 (Overcharging) — unpaid.' },
     ],
-    nextReg: 7, nextFine: 7,
+    nextReg: 7, nextFine: 11,
   };
   save();
 }
@@ -11203,6 +11210,9 @@ function migrate(s){
     if (v.batteryCapacity === undefined) v.batteryCapacity = '';
     if (v.manufacturer === undefined) v.manufacturer = '';
     if (v.vtype === 'AutoRickshaw' || v.vtype === 'Electric AutoRickshaw') v.vtype = 'Auto Rickshaw (3-Wheeler)';
+    if (v.status === undefined) v.status = 'active';
+    /* keep old demo data consistent with the ban rule */
+    if (v.status !== 'banned' && s.fines && s.fines.filter(f => f.reg === v.reg).length > BAN_AFTER_FINES) v.status = 'banned';
     delete v.capacity;
   });
 }
@@ -11407,6 +11417,8 @@ function showView(view){
   if (el) el.classList.remove('hidden');
 
   if (view === 'map') buildMap();
+  if (view === 'records') renderPolice();
+  if (view === 'dashboard') renderDashboard();
 
   syncNavActive();
 }
@@ -11545,7 +11557,7 @@ function packVehicle(v){
     v.cityCorp === 'north' ? 'n' : 's', v.zone, v.zoneCode, v.ward,
     v.vtype === 'Auto Rickshaw (3-Wheeler)' ? '' : (v.vtype || ''),
     v.motorId, v.motorPower, v.purchaseYear, v.batteryType, v.batteryCapacity, v.manufacturer,
-    v.station, Math.floor((v.regDate || Date.now()) / 864e5).toString(36), v.method, v.status === 'locked' ? 'l' : 'a']
+    v.station, Math.floor((v.regDate || Date.now()) / 864e5).toString(36), v.method, v.status === 'banned' ? 'b' : v.status === 'locked' ? 'l' : 'a']
     .map(x => x == null ? '' : x);
   const bytes = new TextEncoder().encode(JSON.stringify(a));
   let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
@@ -11560,7 +11572,7 @@ function unpackVehicle(d){
     cityCorp: a[7] === 'n' ? 'north' : 'south', zone:a[8], zoneCode:a[9], ward:a[10],
     vtype: a[11] || 'Auto Rickshaw (3-Wheeler)', motorId:a[12], motorPower:a[13], purchaseYear:a[14],
     batteryType:a[15], batteryCapacity:a[16], manufacturer:a[17], station:a[18],
-    regDate: parseInt(a[19], 36) * 864e5, method:a[20], status: a[21] === 'l' ? 'locked' : 'active' };
+    regDate: parseInt(a[19], 36) * 864e5, method:a[20], status: a[21] === 'b' ? 'banned' : a[21] === 'l' ? 'locked' : 'active' };
 }
 function togglePublicLang(d){
   lang = lang === 'bn' ? 'en' : 'bn'; storeSet('rtLang', lang);
@@ -11578,16 +11590,17 @@ function renderPublicVerify(d){
   if (!v || !v.reg) {
     body = `<div class="pv-card pv-bad"><div style="font-size:42px">⚠️</div><h2>${bn ? 'যাচাই করা যায়নি' : 'Could not verify'}</h2><p>${bn ? 'এই QR কোডের তথ্য পড়া যায়নি। অনুগ্রহ করে নতুন করে স্ক্যান করুন।' : 'The data in this QR code could not be read. Please scan again.'}</p></div>`;
   } else {
-    const locked = v.status === 'locked';
+    const banned = v.status === 'banned';
+    const locked = v.status === 'locked' || banned;
     body = `
-      <div class="pv-ok ${locked ? 'pv-lock' : ''}">${locked ? '🔒 ' + t('engineLock') : '✔ ' + (bn ? 'বৈধ নিবন্ধিত যানবাহন' : 'Valid registered vehicle')}</div>
+      <div class="pv-ok ${locked ? 'pv-lock' : ''}">${banned ? '⛔ ' + t('lifetimeBan') : locked ? '🔒 ' + t('engineLock') : '✔ ' + (bn ? 'বৈধ নিবন্ধিত যানবাহন' : 'Valid registered vehicle')}</div>
       <div class="pv-card">
         <div class="pv-id">
           <img src="${AS('cartoon')}" alt="">
           <div>
             <div class="pv-reg">${esc(v.reg)}</div>
             <div class="pv-own">${esc(v.owner)}</div>
-            <span class="pv-chip">${locked ? '🔒 ' + t('engineLock') : '● ' + t('active')}</span>
+            <span class="pv-chip"${banned ? ' style="background:#fde2e2;color:#c62828"' : ''}>${banned ? '⛔ ' + t('lifetimeBan') : locked ? '🔒 ' + t('engineLock') : '● ' + t('active')}</span>
           </div>
         </div>
         <div class="pv-corp">${cityCorpLine(v)}</div>
@@ -11680,7 +11693,7 @@ function openProfile(reg){
           <div>
             <div class="font-mono font-extrabold text-xl text-emerald-700">${v.reg}</div>
             <div class="text-gray-500 text-sm">${esc(v.owner)}</div>
-            ${v.status === 'locked' ? `<span class="chip chip-red mt-1 inline-block">🔒 ${t('engineLock')}</span>` : `<span class="chip chip-green mt-1 inline-block">● ${t('active')}</span>`}
+            ${v.status === 'banned' ? `<span class="chip chip-red mt-1 inline-block">⛔ ${t('lifetimeBan')}</span>` : v.status === 'locked' ? `<span class="chip chip-red mt-1 inline-block">🔒 ${t('engineLock')}</span>` : `<span class="chip chip-green mt-1 inline-block">● ${t('active')}</span>`}
           </div>
         </div>
         <div class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">${t('profileTitle')}</div>
@@ -12652,6 +12665,7 @@ function issueFine(){
   save(); renderPolice(); renderDashboard();
   addNotif('warn', `${reg} fined ${tk(amount)} — ${violation} at ${document.getElementById('fineLocation').value}. SMS sent to ${v.phone}.`);
   toast(`🛡️ ${reg} — ${lang==='bn'?'জরিমানা রেকর্ড হয়েছে':'fine recorded'}`, 'warn');
+  applyLifetimeBan(reg);
 }
 function payFine(id){
   const f = state.fines.find(x => x.id === id); if (!f) return;
@@ -12664,6 +12678,11 @@ function payFine(id){
 let simRunning = false, simTimer = null;
 const PATHS = {};
 const EVENTS = [];
+/* Marker colours — MarineTraffic convention: green = inside the assigned zone, red = outside. */
+const VEH_COLOR = { in:'#22c55e', out:'#ef4444', banned:'#64748b' };
+/* Each demo route leaves its home Thana for one neighbouring Thana, so the
+   green → red → fine → lifetime-ban flow can be shown on stage. */
+const ZONE_NEIGHBOUR = { 'Mirpur':'Uttara', 'Uttara':'Mirpur', 'Dhanmondi':'Old Dhaka', 'Gulshan/Banani':'Motijheel', 'Motijheel':'Gulshan/Banani', 'Old Dhaka':'Dhanmondi' };
 const clockT = tme => new Date(tme).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
 function logEvent(text, type){
   EVENTS.unshift({ time: Date.now(), text, type: type || 'info' });
@@ -12727,39 +12746,72 @@ function buildMap(){
     const cx = z.x + z.w - 26, cy = z.y + z.h - 24;
     inner += `<g><circle cx="${cx}" cy="${cy}" r="10" fill="#0d1526" stroke="#10b981" stroke-width="2"></circle><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11">⚡</text></g>`;
   });
+  /* MarineTraffic-style marker: coloured heading triangle with the rickshaw badge on top. */
   state.vehicles.forEach(v => {
     inner += `<g id="veh-${v.reg}">
-      <circle class="pulse-ring" id="ring-${v.reg}" r="16" fill="none" stroke="#dc2626" stroke-width="2" style="display:none"></circle>
-      <image href="${AS('cartoon')}" x="-16" y="-16" height="32" width="32"></image>
+      <circle class="pulse-ring" id="ring-${v.reg}" r="28" fill="none" stroke="#dc2626" stroke-width="2" style="display:none"></circle>
+      <g id="arrow-${v.reg}"><path d="M0,-25 L14,12 L0,6 L-14,12 Z" fill="${VEH_COLOR.in}" stroke="#0d1526" stroke-width="1.4"></path></g>
+      <circle id="rim-${v.reg}" r="13" fill="#0d1526" stroke="${VEH_COLOR.in}" stroke-width="3.5"></circle>
+      <clipPath id="clip-${v.reg}"><circle r="10.5"></circle></clipPath>
+      <image href="${AS('cartoon')}" x="-10.5" y="-10.5" width="21" height="21" clip-path="url(#clip-${v.reg})"></image>
     </g>`;
   });
   svg.innerHTML = inner;
-  if (!Object.keys(PATHS).length) state.vehicles.forEach((v,i) => { PATHS[v.reg] = makePath(i); placeAt(v, 0); });
-  else state.vehicles.forEach(v => placeAt(v, v.pos || 0));
+  state.vehicles.forEach((v, i) => { if (!PATHS[v.reg]) PATHS[v.reg] = makePath(v, i); });
+  state.vehicles.forEach(v => placeAt(v, v.pos || 0));
   if (gpsPoint) addMapMarker(gpsPoint.x, gpsPoint.y);
   renderFleetList();
   renderEvents();
 }
-function makePath(i){
-  const cx = 150 + (i * 137) % 620, cy = 120 + (i * 89) % 360;
-  return [
-    {x: cx, y: cy}, {x: cx + 180, y: cy + 40}, {x: cx + 300, y: cy + 160},
-    {x: cx + 140, y: cy + 220}, {x: cx - 80, y: cy + 140}, {x: cx, y: cy},
+function makePath(v, i){
+  const z = ZONES.find(zz => zz.name === v.zone) || ZONES[i % ZONES.length];
+  const cx = z.x + z.w / 2, cy = z.y + z.h / 2;
+  const loop = [
+    { x: cx - z.w * 0.28, y: cy - z.h * 0.22 },
+    { x: cx + z.w * 0.26, y: cy - z.h * 0.26 },
+    { x: cx + z.w * 0.30, y: cy + z.h * 0.26 },
+    { x: cx - z.w * 0.26, y: cy + z.h * 0.24 },
   ];
+  if (i % 2) return loop;   // odd vehicles patrol only inside their own zone — always green
+  const nb = ZONES.find(zz => zz.name === ZONE_NEIGHBOUR[z.name]);
+  if (!nb) return loop;
+  // even vehicles take a second leg out of their zone → engine lock, fine, ban after 6
+  return [loop[0], { x: nb.x + nb.w / 2, y: nb.y + nb.h / 2 }, loop[1], loop[2], loop[3]];
 }
 function lerpPath(path, tt){
   const seg = Math.floor(tt) % path.length, seg2 = (seg + 1) % path.length, f = tt - Math.floor(tt);
   return { x: path[seg].x + (path[seg2].x - path[seg].x) * f, y: path[seg].y + (path[seg2].y - path[seg].y) * f };
 }
 function zoneAt(x, y){ const z = ZONES.find(z => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h); return z ? z.name : null; }
+function vehColor(v, x, y){
+  if (v.status === 'banned') return VEH_COLOR.banned;
+  if (v.status === 'locked' || zoneAt(x, y) !== v.zone) return VEH_COLOR.out;
+  return VEH_COLOR.in;
+}
+function paintVeh(v, x, y){
+  const c = vehColor(v, x, y);
+  const tri = document.querySelector(`#arrow-${v.reg} path`);
+  if (tri) tri.setAttribute('fill', c);
+  const rim = document.getElementById('rim-' + v.reg);
+  if (rim) rim.setAttribute('stroke', c);
+}
 function placeAt(v, tt){
-  const p = lerpPath(PATHS[v.reg], tt);
+  const path = PATHS[v.reg];
+  if (!path) return;
+  const p = lerpPath(path, tt);
+  const ahead = lerpPath(path, tt + 0.03);
+  const heading = Math.atan2(ahead.y - p.y, ahead.x - p.x) * 180 / Math.PI + 90;
   const g = document.getElementById('veh-' + v.reg);
-  if (g) { g.setAttribute('transform', `translate(${p.x},${p.y})`); g.dataset.x = p.x; g.dataset.y = p.y; }
+  if (!g) return;
+  g.setAttribute('transform', `translate(${p.x},${p.y})`);
+  g.dataset.x = p.x; g.dataset.y = p.y;
+  const arrow = document.getElementById('arrow-' + v.reg);
+  if (arrow) arrow.setAttribute('transform', `rotate(${heading.toFixed(1)})`);
+  paintVeh(v, p.x, p.y);
 }
 function tick(){
   state.vehicles.forEach(v => {
-    if (v.status === 'locked') return;
+    if (v.status === 'locked' || v.status === 'banned') return;
     v.pos = ((v.pos || 0) + 0.012);
     placeAt(v, v.pos);
     const g = document.getElementById('veh-' + v.reg);
@@ -12767,15 +12819,33 @@ function tick(){
     const z = zoneAt(+g.dataset.x, +g.dataset.y);
     if (v.unlockUntil && Date.now() < v.unlockUntil) return;
     if (z && z !== v.zone) {
+      const amount = FINE_AMOUNTS['Operating outside assigned zone'];
+      state.fines.push({ id: state.nextFine++, reg: v.reg, violation:'Operating outside assigned zone', amount, location: z + ', Dhaka', time: Date.now(), paid: false });
       v.status = 'locked';
       document.getElementById('ring-' + v.reg).style.display = '';
-      addNotif('alert', `🚨 ${v.reg} left assigned zone (${v.zone}) → ${z}. ENGINE LOCKED via IoT relay.`);
+      addNotif('alert', `🚨 ${v.reg} entered ${z} (assigned: ${v.zone}). ENGINE LOCKED via IoT relay · ${tk(amount)} fine · offence ${fineCount(v.reg)}.`);
       toast(`🚨 ${v.reg} — ${t('engineLock')}`, 'alert');
-      logEvent(`${v.reg} ${lang === 'bn' ? 'জোনের বাইরে' : 'left zone'} (${zoneName(v.zone)} → ${zoneName(z)}) — ${t('engineLock')}`, 'alert');
+      logEvent(`${v.reg} ${lang === 'bn' ? 'জোনের বাইরে' : 'left zone'} (${zoneName(v.zone)} → ${zoneName(z)}) — ${t('engineLock')} · ${tk(amount)}`, 'alert');
+      applyLifetimeBan(v.reg);
       renderFleetList();
     }
   });
   save();
+}
+function applyLifetimeBan(reg){
+  const v = state.vehicles.find(x => x.reg === reg);
+  if (!v || v.status === 'banned') return false;
+  const n = fineCount(reg);
+  if (n <= BAN_AFTER_FINES) return false;
+  v.status = 'banned';
+  const g = document.getElementById('veh-' + reg);
+  if (g) paintVeh(v, +g.dataset.x, +g.dataset.y);
+  const ring = document.getElementById('ring-' + reg); if (ring) ring.style.display = '';
+  addNotif('alert', `⛔ ${reg} — ${n} fines. LIFETIME BAN: registration permanently revoked by Dhaka City Corporation.`);
+  logEvent(`${reg} — ${n} ${lang === 'bn' ? 'জরিমানা' : 'fines'} → ${t('lifetimeBan')}`, 'alert');
+  toast(`⛔ ${reg} — ${t('lifetimeBan')}`, 'alert');
+  renderFleetList();
+  return true;
 }
 function toggleSim(){
   simRunning = !simRunning;
@@ -12786,8 +12856,10 @@ function toggleSim(){
 function unlockAll(){
   const n = state.vehicles.filter(v => v.status === 'locked').length;
   state.vehicles.forEach(v => {
+    if (v.status !== 'locked') return;   // lifetime-banned vehicles can never be unlocked
     v.status = 'active'; v.unlockUntil = Date.now() + 6000;
     const r = document.getElementById('ring-' + v.reg); if (r) r.style.display = 'none';
+    placeAt(v, v.pos || 0);
   });
   save(); renderFleetList();
   logEvent(lang === 'bn' ? `${n}টি যান আনলক করা হয়েছে` : `${n} vehicle(s) unlocked`, 'success');
@@ -12795,7 +12867,7 @@ function unlockAll(){
 }
 function renderFleetList(){
   document.getElementById('fleetList').innerHTML = state.vehicles.map(v => {
-    const chip = v.status === 'locked' ? `<span class="chip chip-red">${t('engineLock')}</span>` : `<span class="chip chip-green">${t('active')}</span>`;
+    const chip = v.status === 'banned' ? `<span class="chip chip-red">⛔ ${t('lifetimeBan')}</span>` : v.status === 'locked' ? `<span class="chip chip-red">${t('engineLock')}</span>` : `<span class="chip chip-green">${t('active')}</span>`;
     return `<div class="panel2 p-3 flex items-center gap-3 cursor-pointer" onclick="openProfile('${v.reg}')">
       <img src="${AS('cartoon')}" class="h-9 w-9 rounded-lg object-contain bg-white border border-gray-200">
       <div class="flex-1"><div class="font-mono font-bold text-sm text-emerald-700">${v.reg}</div><div class="text-xs text-gray-400">${esc(v.owner)} · ${zoneName(v.zone)}</div></div>${chip}</div>`;

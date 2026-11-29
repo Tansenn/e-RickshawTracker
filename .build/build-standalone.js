@@ -25,13 +25,15 @@ html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.c
 html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com[^"]*" rel="stylesheet">\r?\n?/, '');
 
 // 3. Inline every ASSETS entry once, keeping the SAME keys the app uses (AS('cartoon') etc).
+//    index.html may already hold data: URIs (inlined build) — keep those untouched.
 const ASSETS_RE = /const ASSETS = \{([\s\S]*?)\};/;
 const assetsMatch = html.match(ASSETS_RE);
 if (!assetsMatch) { console.error('ASSETS declaration not found'); process.exit(1); }
 const declared = {};
-for (const m of assetsMatch[1].matchAll(/(\w+)\s*:\s*'([^']+)'/g)) declared[m[1]] = m[2];
+for (const m of assetsMatch[1].matchAll(/"?'?(\w+)'?"?\s*:\s*['"]([^'"]+)['"]/g)) declared[m[1]] = m[2];
 const dataUris = {};
 for (const [key, rel] of Object.entries(declared)) {
+  if (rel.startsWith('data:')) { dataUris[key] = rel; continue; }
   const file = path.join(base, rel);
   if (!fs.existsSync(file)) { console.error('missing asset: ' + rel); process.exit(1); }
   const mime = /\.jpe?g$/i.test(rel) ? 'image/jpeg' : 'image/png';
