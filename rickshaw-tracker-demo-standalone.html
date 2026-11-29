@@ -10663,7 +10663,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
           <h2 class="text-2xl font-extrabold mb-1" data-i18n="navMap">Live GPS Map</h2>
           <p class="text-gray-500 text-sm" data-i18n="mapSub">Each rickshaw has a GPS tracker + IoT relay. Leaving the assigned zone locks the engine automatically.</p>
         </div>
-        <button id="simBtn" onclick="toggleSim()" class="btn !px-7 !py-3 text-base">▶ <span data-i18n="startSim">Start Simulation</span></button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="simBtn" onclick="toggleSim()" class="btn !px-7 !py-3 text-base">▶ <span data-i18n="startSim">Start Simulation</span></button>
+          <button onclick="resetSim()" class="btn-ghost !px-4 !py-3" title="Reset the simulation and run it again">🔄 <span data-i18n="resetSim">Reset</span></button>
+        </div>
       </div>
       <div class="panel2 p-3 mb-4 text-xs text-gray-500 flex gap-2 items-start">
         <span class="text-base leading-none">ℹ️</span>
@@ -10902,7 +10905,7 @@ const I18N = {
     scanBtn:'Scan Paper Form (OCR)', step2:'Step 2 — Verify extracted data',
     agentSub:'A field agent or Union Digital Center operator registers on the owner\'s behalf.',
     mirpurZone:'Mirpur Zone', mapSub:'Each rickshaw has a GPS tracker + IoT relay. Leaving the assigned zone locks the engine automatically.',
-    startSim:'Start Simulation', stopSim:'Stop Simulation', unlockAll:'Unlock All', active:'Active', locked:'Locked (out of zone)', lifetimeBan:'Lifetime ban',
+    startSim:'Start Simulation', stopSim:'Stop Simulation', unlockAll:'Unlock All', active:'Active', locked:'Locked (out of zone)', lifetimeBan:'Lifetime ban', resetSim:'Reset',
     fleetStatus:'Fleet Status', recordsSub:'Scan a rickshaw QR to open its data page, or record a fine — every case stores time, GPS location and payment status.',
     issueFine:'Record a Fine', scanOrSelect:'Rickshaw (scan QR or select)', scan:'Scan',
     scanHint:'Scanning opens the rickshaw\'s verification page with full data.', issueFineBtn:'Record Fine',
@@ -10999,7 +11002,7 @@ const I18N = {
     scanBtn:'কাগজের ফর্ম স্ক্যান করুন (OCR)', step2:'ধাপ ২ — তথ্য যাচাই করুন',
     agentSub:'ফিল্ড এজেন্ট বা ইউনিয়ন ডিজিটাল সেন্টার মালিকের পক্ষে নিবন্ধন করে।',
     mirpurZone:'মিরপুর জোন', mapSub:'প্রতিটি রিকশায় GPS ট্র্যাকার ও IoT রিলে আছে। নির্ধারিত জোনের বাইরে গেলে ইঞ্জিন লক হয়ে যায়।',
-    startSim:'সিমুলেশন চালান', stopSim:'সিমুলেশন থামান', unlockAll:'সব আনলক করুন', active:'সক্রিয়', locked:'লক (জোনের বাইরে)', lifetimeBan:'আজীবন নিষিদ্ধ',
+    startSim:'সিমুলেশন চালান', stopSim:'সিমুলেশন থামান', unlockAll:'সব আনলক করুন', active:'সক্রিয়', locked:'লক (জোনের বাইরে)', lifetimeBan:'আজীবন নিষিদ্ধ', resetSim:'রিসেট',
     fleetStatus:'ফ্লিটের অবস্থা', recordsSub:'রিকশার QR স্ক্যান করলে সম্পূর্ণ তথ্যের পেজ খুলবে, অথবা জরিমানা রেকর্ড করুন — প্রতিটি কেসে সময়, GPS লোকেশন ও পরিশোধের অবস্থা থাকে।',
     issueFine:'জরিমানা রেকর্ড করুন', scanOrSelect:'রিকশা (QR স্ক্যান বা নির্বাচন)', scan:'স্ক্যান',
     scanHint:'স্ক্যান করলে রিকশার সম্পূর্ণ তথ্যের পেজ খুলবে।', issueFineBtn:'জরিমানা রেকর্ড করুন',
@@ -12820,7 +12823,7 @@ function tick(){
     if (v.unlockUntil && Date.now() < v.unlockUntil) return;
     if (z && z !== v.zone) {
       const amount = FINE_AMOUNTS['Operating outside assigned zone'];
-      state.fines.push({ id: state.nextFine++, reg: v.reg, violation:'Operating outside assigned zone', amount, location: z + ', Dhaka', time: Date.now(), paid: false });
+      state.fines.push({ id: state.nextFine++, reg: v.reg, violation:'Operating outside assigned zone', amount, location: z + ', Dhaka', time: Date.now(), paid: false, sim: true });
       v.status = 'locked';
       document.getElementById('ring-' + v.reg).style.display = '';
       addNotif('alert', `🚨 ${v.reg} entered ${z} (assigned: ${v.zone}). ENGINE LOCKED via IoT relay · ${tk(amount)} fine · offence ${fineCount(v.reg)}.`);
@@ -12847,11 +12850,38 @@ function applyLifetimeBan(reg){
   renderFleetList();
   return true;
 }
-function toggleSim(){
-  simRunning = !simRunning;
-  document.getElementById('simBtn').innerHTML = simRunning ? '⏸ ' + t('stopSim') : '▶ ' + t('startSim');
-  logEvent(simRunning ? (lang === 'bn' ? 'সিমুলেশন শুরু — ৬টি রিকশা ট্র্যাক হচ্ছে' : 'Simulation started — tracking 6 rickshaws') : (lang === 'bn' ? 'সিমুলেশন থামানো হয়েছে' : 'Simulation stopped'), simRunning ? 'success' : 'info');
-  if (simRunning) simTimer = setInterval(tick, 120); else clearInterval(simTimer);
+/* Wipe what a simulation run produced (fines flagged sim, locks, positions)
+   so the demo can be replayed. Real fines and manual bans are kept. */
+function simClearRun(){
+  state.fines = state.fines.filter(f => !f.sim);
+  state.vehicles.forEach(v => {
+    const r = document.getElementById('ring-' + v.reg); if (r) r.style.display = 'none';
+    v.status = fineCount(v.reg) > BAN_AFTER_FINES ? 'banned' : 'active';
+    v.pos = 0; v.unlockUntil = 0;
+  });
+  EVENTS.length = 0;
+  save();
+  buildMap();
+  renderPolice(); renderDashboard();
+}
+function simStart(){
+  if (!state.vehicles.some(v => v.status === 'active')) simClearRun();   // nothing left to move → fresh run
+  simRunning = true;
+  document.getElementById('simBtn').innerHTML = '⏸ ' + t('stopSim');
+  logEvent(lang === 'bn' ? 'সিমুলেশন শুরু — রিকশা ট্র্যাক হচ্ছে' : 'Simulation started — tracking rickshaws', 'success');
+  simTimer = setInterval(tick, 120);
+}
+function simStop(){
+  clearInterval(simTimer); simTimer = null; simRunning = false;
+  document.getElementById('simBtn').innerHTML = '▶ ' + t('startSim');
+  logEvent(lang === 'bn' ? 'সিমুলেশন থামানো হয়েছে' : 'Simulation stopped', 'info');
+}
+function toggleSim(){ simRunning ? simStop() : simStart(); }
+function resetSim(){
+  clearInterval(simTimer); simTimer = null; simRunning = false;
+  simClearRun();
+  simStart();
+  toast(lang === 'bn' ? '🔄 সিমুলেশন রিসেট — আবার শুরু হচ্ছে' : '🔄 Simulation reset — starting again', 'info');
 }
 function unlockAll(){
   const n = state.vehicles.filter(v => v.status === 'locked').length;
